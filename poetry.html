@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐宋詩歌互動賞析</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Scholarly Neutrals (Stone, Muted Teal, White) -->
+    <!-- Application Structure Plan: 本應用設計為一個「時間軸與主題探索」的單頁網站(SPA)。此結構旨在將線性的文本資料轉化為一個互動式的非線性探索旅程。頂部的時間軸導覽提供清晰的年代脈絡，讓使用者能宏觀地理解詩歌的演變；而各時代區塊中可點擊的詩人與作品卡片，則鼓勵使用者依自身興趣進行鑽研，使原本密集的文學分析更具互動性與吸引力。核心互動是「詩文與賞析連動」，讓使用者能直觀地對照原文與解釋，深化理解。 -->
+    <!-- Visualization & Content Choices: 鑒於報告內容為純文本與質化分析，本應用未使用圖表。所有內容呈現與互動皆以HTML/CSS/JS實現。主要互動設計包括：[時間軸導覽] (目標:組織/導航)，用於快速跳轉至各時代章節；[資訊卡片] (目標:告知)，簡潔呈現各時期風格與詩人重點；[互動詩文賞析] (目標:參與/理解)，透過點擊詩句即時顯示對應的分析，將被動閱讀轉為主動探索，是本應用的核心互動體驗。 -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Serif TC', serif;
+            background-color: #f5f5f4; /* stone-100 */
+        }
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', serif;
+        }
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        .nav-item.active {
+            color: #14532d; /* green-900 */
+            border-bottom-color: #14532d; /* green-900 */
+            font-weight: 600;
+            transform: translateY(-2px);
+        }
+        .poem-line {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .poem-line:hover, .poem-line.active {
+            background-color: #ecfdf5; /* green-50 */
+        }
+        .analysis-text {
+            display: none;
+            transition: opacity 0.3s;
+        }
+        .analysis-text.active {
+            display: block;
+            opacity: 1;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <h1 class="text-xl md:text-2xl font-bold text-green-900 font-serif-tc">唐宋詩歌脈絡</h1>
+                <div class="hidden sm:flex sm:space-x-6 md:space-x-8 text-sm md:text-base">
+                    <a href="#tang-intro" class="nav-item border-b-2 border-transparent pb-1">唐詩總論</a>
+                    <a href="#early-tang" class="nav-item border-b-2 border-transparent pb-1">初唐</a>
+                    <a href="#high-tang" class="nav-item border-b-2 border-transparent pb-1">盛唐</a>
+                    <a href="#mid-tang" class="nav-item border-b-2 border-transparent pb-1">中唐</a>
+                    <a href="#late-tang" class="nav-item border-b-2 border-transparent pb-1">晚唐</a>
+                    <a href="#song-poetry" class="nav-item border-b-2 border-transparent pb-1">宋詩</a>
+                    <a href="#comparison" class="nav-item border-b-2 border-transparent pb-1">唐宋比較</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <section id="tang-intro" class="mb-16 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-green-900 mb-4 font-serif-tc">唐詩：黃金時代的誕生與養分</h2>
+            <p class="text-lg text-stone-600 font-serif-tc mb-6">
+                唐朝國勢強大，氣度恢宏，造就了中國詩歌史上的黃金時代。唐詩的獨步古今，不僅是繼承前代文學的成果，更是在五胡亂華後，吸納異文化並融會貫通的結晶。隨著聲律說的成熟與格律的確立，為唐詩的蓬勃發展提供了最好的養分。本節將帶您了解唐詩的宏觀背景，以及其風格如何與國運盛衰緊密相連。
+            </p>
+            <div class="grid md:grid-cols-3 gap-6 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-semibold text-xl text-green-800 mb-2 font-serif-tc">🌍 文化融會</h3>
+                    <p class="text-stone-600 text-sm">經歷南北朝，吸納異文化，為詩歌注入新元素。</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-semibold text-xl text-green-800 mb-2 font-serif-tc">📜 形式成熟</h3>
+                    <p class="text-stone-600 text-sm">聲律說與格律觀點確立，為近體詩發展奠定基礎。</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="font-semibold text-xl text-green-800 mb-2 font-serif-tc">📈 國運相繫</h3>
+                    <p class="text-stone-600 text-sm">詩歌的氣勢與品味，深刻反映了國家的盛衰變遷。</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="content-container" class="space-y-16">
+        </div>
+
+    </main>
+    
+    <script>
+        const contentData = {
+            "early-tang": {
+                title: "階段一：初唐詩歌 - 形式的摸索與革新的起點",
+                intro: "初唐詩歌多數風格浮艷，呈現「有形式，少真情」的特點。然而，正是在這個時期，出現了如王勃、陳子昂等革新者，他們以開闊的情感與剛健的語言，為盛唐的到來擘畫出新的格局。",
+                poets: [
+                    {
+                        name: "王勃",
+                        desc: "情感開闊，替唐詩開創了新的格局，跳脫六朝浮豔之風。",
+                        poems: [
+                            { 
+                                title: "杜少府之任蜀州",
+                                lines: [
+                                    { text: "城闕輔三秦，風煙望五津。", analysis: "寫出長安的雄偉與遠望蜀地的遼闊景象。" },
+                                    { text: "與君離別意，同是宦遊人。", analysis: "點出離別之情，並以「同是宦遊人」的共同身分拉近距離，安慰彼此。" },
+                                    { text: "海內存知己，天涯若比鄰。", analysis: "千古名句。只要有知心朋友，哪怕相隔遙遠，也像鄰居一樣親近。情感開闊，一掃離別的悲傷。" },
+                                    { text: "無為在歧路，兒女共沾巾。", analysis: "勸慰友人不要像小兒女一樣在岔路口哭泣分別。" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        name: "陳子昂",
+                        desc: "主張詩歌改革，語言剛健質樸，被譽為唐詩革新的先驅者。",
+                        poems: [
+                             {
+                                title: "登幽州臺歌",
+                                lines: [
+                                    { text: "前不見古人，後不見來者。", analysis: "感嘆自己生不逢時，見不到古代的明君，也看不到未來的賢主。" },
+                                    { text: "念天地之悠悠，獨愴然而涕下。", analysis: "面對廣闊無垠的天地，感受到時間的永恆與自身的渺小，不禁悲傷地流下眼淚。塑造了一種蒼涼而孤獨的典型形象。" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "high-tang": {
+                title: "階段二：盛唐詩歌 - 雄渾壯大的氣象美學",
+                intro: "盛唐是中國詩歌史的黃金時代，經濟、文化發展均達巔峰。此時期的詩歌以「盛唐氣象」著稱，風骨健舉、氣象渾厚、情感濃烈明朗，充滿積極進取的精神。李白是此時期最耀眼的代表。",
+                poets: [
+                    {
+                        name: "李白",
+                        desc: "狂放不羈，瀟灑自我。詩風空靈澄明，有一種超越世俗的豪氣與孤獨感。",
+                        poems: [
+                            {
+                                title: "將進酒",
+                                lines: [
+                                    { text: "君不見，黃河之水天上來，奔流到海不復回？", analysis: "以黃河的奔騰不息起興，氣勢磅礴，感嘆時光易逝。" },
+                                    { text: "君不見，高堂明鏡悲白髮，朝如青絲暮成雪？", analysis: "再以白髮之悲，強調人生苦短，青春不再。" },
+                                    { text: "人生得意須盡歡，莫使金樽空對月。", analysis: "點明及時行樂的主旨，是詩人面對人生失意的宣洩。" },
+                                    { text: "天生我材必有用，千金散盡還復來。", analysis: "展現極度的自信與傲骨，是盛唐精神的體現。" },
+                                    { text: "烹羊宰牛且為樂，會須一飲三百杯。", analysis: "描寫宴飲的豪放場面，誇張的筆法更顯其不凡氣度。" },
+                                    { text: "岑夫子，丹丘生，將進酒，君莫停。", analysis: "直接呼喚友人，將讀者帶入宴飲的現場。" },
+                                    { text: "與君歌一曲，請君為我側耳聽。", analysis: "引出詩人內心真正的感慨，酒酣耳熱之際，欲吐露心聲。" },
+                                    { text: "鐘鼓饌玉不足貴，但願長醉不願醒。", analysis: "認為榮華富貴皆不足惜，寧願沉醉，逃避現實的煩惱。" },
+                                    { text: "古來聖賢皆寂寞，惟有飲者留其名。", analysis: "為自己的縱酒行為尋找理由，認為飲者比聖賢更能留名後世。" },
+                                    { text: "陳王昔時宴平樂，斗酒十千恣歡謔。", analysis: "引用陳思王曹植的典故，表達對才華之士宴飲的嚮往。" },
+                                    { text: "主人何為言少錢，徑須沽取對君酌。", analysis: "催促主人不必擔心錢少，直接去買酒來喝。" },
+                                    { text: "五花馬，千金裘，呼兒將出換美酒，與爾同銷萬古愁！", analysis: "詩歌高潮。願以最珍貴的物品換取美酒，與朋友一同消解那自古以來便有的愁緒。豪邁之中，亦有深沉的悲哀。" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "mid-tang": {
+                title: "階段三：中唐詩歌 - 浪漫的衰退與現實主義的成熟",
+                intro: "經歷安史之亂，唐代由盛轉衰，詩歌也進入轉折期。浪漫主義精神衰退，現實主義進一步發展。以杜甫為代表的社會派詩人，用詩歌記錄時代的苦難，展現了強烈的入世情懷。",
+                poets: [
+                    {
+                        name: "杜甫",
+                        desc: "社會性強，從群體裡尋找生命的意義，被譽為「詩史」。",
+                        poems: [
+                             {
+                                title: "石壕吏",
+                                lines: [
+                                    { text: "暮投石壕村，有吏夜捉人。", analysis: "點明時間、地點，並以「夜捉人」三字揭開全篇的悲劇序幕。" },
+                                    { text: "老翁逾牆走，老婦出門看。", analysis: "老翁與老婦的反應，可見官吏抓丁已是常態，人民早已習以為常。" },
+                                    { text: "吏呼一何怒！婦啼一何苦！", analysis: "「呼」與「啼」、「怒」與「苦」形成強烈對照，突顯官吏的橫暴與百姓的悲慘。" },
+                                    { text: "聽婦前致詞：", analysis: "詩人轉為客觀報導者，透過老婦的口述，呈現一個家庭的悲劇。" },
+                                    { text: "「三男鄴城戍。一男附書至，二男新戰死。", analysis: "道出家庭的慘況：三個兒子都去戍邊，其中兩個已經戰死。" },
+                                    { text: "存者且偷生，死者長已矣！", analysis: "活著的只是苟且偷生，死了的就永遠結束了。語氣充滿悲痛與無奈。" },
+                                    { text: "室中更無人，惟有乳下孫。", analysis: "家中再無男丁，只剩下還在吃奶的孫子。" },
+                                    { text: "有孫母未去，出入無完裙。", analysis: "因為有孫子，所以兒媳還沒改嫁，但窮到連完整的裙子都沒有。" },
+                                    { text: "老嫗力雖衰，請從吏夜歸。", analysis: "為保護兒媳與孫子，老婦挺身而出，自願被抓走。" },
+                                    { text: "急應河陽役，猶得備晨炊。」", analysis: "答應連夜趕去服役，還能為軍隊準備早飯。更顯官吏的兇狠與軍隊缺員的嚴重性。" },
+                                    { text: "夜久語聲絕，如聞泣幽咽。", analysis: "老婦被帶走後，家中只剩下低微的哭泣聲，悲劇仍在延續。" },
+                                    { text: "天明登前途，獨與老翁別。", analysis: "天亮後詩人上路，只與從牆外回家的老翁告別，留下無盡的懸念與悲傷。" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "late-tang": {
+                title: "階段四：晚唐詩歌 - 唯美但淒美，走向幻滅的終章",
+                intro: "晚唐時期，國勢衰微，詩歌也染上了一層「夕陽無限好，只是近黃昏」的淒美色調。以李商隱為代表的詩人，作品極度華麗又極度幻滅，常描寫隱諱的私情，充滿神秘迷離的氛圍，預示著詞的興起。",
+                poets: [
+                    {
+                        name: "李商隱",
+                        desc: "詩作組合了極度華麗與極度幻滅兩種氣質，是一個大時代繁華落盡的悲歌。",
+                        poems: [
+                            {
+                                title: "無題",
+                                lines: [
+                                    { text: "相見時難別亦難，東風無力百花殘。", analysis: "點明離別之苦，並以暮春殘花景象，暗喻情感與青春的消逝。" },
+                                    { text: "春蠶到死絲方盡，蠟炬成灰淚始乾。", analysis: "千古名句。「絲」雙關「思」，「蠟淚」雙關「眼淚」，表達了至死不渝的思念與痛苦。" },
+                                    { text: "曉鏡但愁雲鬢改，夜吟應覺月光寒。", analysis: "懸想示現。想像對方也因思念自己而容顏憔悴，在寒冷的月光下徹夜不眠。" },
+                                    { text: "蓬山此去無多路，青鳥殷勤為探看。", analysis: "結尾懷抱一絲希望，幻想仙境不遠，希望青鳥能為自己傳遞消息，愈顯悲情。" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "song-poetry": {
+                title: "宋詩的藝術轉向 - 轉向理性與思辨的「詩中有思」",
+                intro: "唐詩發展至晚期，藝術形式已趨成熟。到了宋代，詩歌風格發生巨大轉變。宋詩好議論、趨向散文化，並講究詩法與才學，形成了獨特的邏輯美學。這代表著詩歌從抒情言志，轉向了說理與思辨。",
+                poets: [
+                    {
+                        name: "黃庭堅",
+                        desc: "江西詩派的開創者，作詩提倡「拗體」，講究「點鐵成金」、「奪胎換骨」等技巧。",
+                        poems: [
+                            {
+                                title: "寄黃幾復",
+                                lines: [
+                                    { text: "我居北海君南海，寄雁傳書謝不能。", analysis: "以散文筆法起筆，化用典故點明與友人分隔遙遠，聯繫困難。" },
+                                    { text: "桃李春風一杯酒，江湖夜雨十年燈。", analysis: "「點鐵成金」的典範。以「樂」與「哀」、「短暫」與「漫長」的強烈對比，寫盡歡會之短與飄泊之苦。" },
+                                    { text: "持家但有四立壁，治病不蘄三折肱。", analysis: "用典讚美友人安貧樂道，並為其有才幹卻仕途不順抱不平。" },
+                                    { text: "想得讀書頭已白，隔溪猿哭瘴煙藤。", analysis: "想像友人在艱苦環境中皓首窮經，寄託了深切的關懷與不平之鳴。" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "comparison": {
+                title: "唐宋詩歌美學比較：畫與思的對照",
+                intro: "唐詩與宋詩，是中國古典詩歌的兩座高峰，風格迥異。簡單來說，唐詩美在情與景，如同一幅畫，重在營造意境；宋詩勝在理與思，如同一篇散文詩，重在表達思想。這種轉變，反映了時代精神與士人思想的深刻變化。",
+                content: `
+                    <div class="grid md:grid-cols-2 gap-8 font-serif-tc">
+                        <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-green-700">
+                            <h3 class="text-2xl font-semibold mb-4 text-green-900">唐詩 (Poetry of Image)</h3>
+                            <p class="text-xl mb-4">🎨 **「詩中有畫，畫中有詩」**</p>
+                            <ul class="space-y-3 text-stone-700 list-disc list-inside">
+                                <li><b>美學核心：</b>重情感、重形式美。</li>
+                                <li><b>創作態度：</b>重神韻，渾然天成，天然去雕飾。</li>
+                                <li><b>風格：</b>氣象恢宏，意境優美，語言精鍊。</li>
+                                <li><b>情感：</b>飽滿、直觀，富於理想與激情。</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-teal-700">
+                            <h3 class="text-2xl font-semibold mb-4 text-teal-900">宋詩 (Poetry of Thought)</h3>
+                            <p class="text-xl mb-4">🧠 **「詩中有思，思中見詩」**</p>
+                            <ul class="space-y-3 text-stone-700 list-disc list-inside">
+                                <li><b>美學核心：</b>重思想、重理性思維。</li>
+                                <li><b>創作態度：</b>重格律與技巧，強調「詩以載道」。</li>
+                                <li><b>風格：</b>好議論，散文化，以才學為詩。</li>
+                                <li><b>情感：</b>內斂、含蓄，富於人生哲理。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function buildPoemHTML(poem) {
+            const poemId = `${poem.title.replace(/\s/g, '-')}-${Math.random().toString(36).substr(2, 9)}`;
+            const linesHTML = poem.lines.map((line, index) => 
+                `<span class="poem-line block p-2 rounded-md font-serif-tc text-lg" data-poem-id="${poemId}" data-line-index="${index}">${line.text}</span>`
+            ).join('');
+            
+            const analysisHTML = poem.lines.map((line, index) => 
+                `<p class="analysis-text p-2 text-stone-600 font-serif-tc" data-poem-id="${poemId}" data-line-index="${index}">${line.analysis}</p>`
+            ).join('');
+
+            return `
+                <div class="mt-4 bg-stone-50/50 p-4 rounded-lg">
+                    <h5 class="text-xl font-semibold text-green-800 mb-3 font-serif-tc">${poem.title}</h5>
+                    <div class="grid md:grid-cols-2 gap-x-8">
+                        <div>${linesHTML}</div>
+                        <div class="border-l-2 border-stone-200 pl-4 mt-4 md:mt-0">
+                            <div id="analysis-container-${poemId}">
+                                <p class="text-stone-500 italic">點擊左側詩句查看賞析</p>
+                                ${analysisHTML}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function buildPoetHTML(poet) {
+            const poemsHTML = poet.poems.map(buildPoemHTML).join('');
+            return `
+                <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                    <h4 class="text-2xl font-bold text-green-900 font-serif-tc">${poet.name}</h4>
+                    <p class="text-stone-600 mt-1 mb-4 font-serif-tc">${poet.desc}</p>
+                    ${poemsHTML}
+                </div>
+            `;
+        }
+
+        function buildSectionHTML(id, data) {
+            let contentHTML = '';
+            if (data.poets) {
+                contentHTML = data.poets.map(buildPoetHTML).join('');
+            } else if (data.content) {
+                contentHTML = data.content;
+            }
+
+            return `
+                <section id="${id}" class="scroll-mt-20 fade-in">
+                    <h2 class="text-3xl font-bold text-green-900 mb-2 font-serif-tc">${data.title}</h2>
+                    <p class="text-lg text-stone-600 mb-8 font-serif-tc">${data.intro || ''}</p>
+                    ${contentHTML}
+                </section>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('content-container');
+            let fullHTML = '';
+            for (const id in contentData) {
+                fullHTML += buildSectionHTML(id, contentData[id]);
+            }
+            container.innerHTML = fullHTML;
+
+            container.addEventListener('click', (e) => {
+                if (e.target.classList.contains('poem-line')) {
+                    const poemId = e.target.dataset.poemId;
+                    const lineIndex = e.target.dataset.lineIndex;
+
+                    document.querySelectorAll(`.poem-line[data-poem-id="${poemId}"]`).forEach(el => el.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    const analysisContainer = document.getElementById(`analysis-container-${poemId}`);
+                    analysisContainer.querySelector('p.italic').style.display = 'none';
+
+                    document.querySelectorAll(`.analysis-text[data-poem-id="${poemId}"]`).forEach(el => el.classList.remove('active'));
+                    document.querySelector(`.analysis-text[data-poem-id="${poemId}"][data-line-index="${lineIndex}"]`).classList.add('active');
+                }
+            });
+
+            const navLinks = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: "-50% 0px -50% 0px" });
+
+            sections.forEach(section => observer.observe(section));
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.getAttribute('href');
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
